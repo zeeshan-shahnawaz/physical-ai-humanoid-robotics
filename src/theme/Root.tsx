@@ -48,8 +48,8 @@ export default function Root({children}: {children: React.ReactNode}) {
       if (isProduction) {
         // ⚠️ UPDATE THIS with your deployed backend URL after deploying to Railway/Render
         // Example: 'https://your-app-name.railway.app'
-        // Or set it via environment variable
-        const backendUrl = process.env.REACT_APP_API_URL || 'https://physical-ai-humanoid-robotics-production-a9b3.up.railway.app';
+        // Note: Update this URL after deploying backend to Railway
+        const backendUrl = 'https://physical-ai-humanoid-robotics-production-a9b3.up.railway.app';
         setApiUrl(backendUrl);
       } else {
         // Development - use localhost
