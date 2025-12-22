@@ -1,5 +1,7 @@
 import React from 'react';
-import Chatbot from '@site/src/components/Chatbot';
+
+// Lazy load chatbot to prevent crashes
+let Chatbot: React.ComponentType<{ apiUrl?: string }> | null = null;
 
 // Error boundary component to catch chatbot errors
 class ChatbotErrorBoundary extends React.Component<
@@ -22,7 +24,6 @@ class ChatbotErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       // Don't render chatbot if it crashes - page will still work
-      console.warn('Chatbot crashed, but page will continue to work');
       return null;
     }
     return this.props.children;
@@ -35,6 +36,7 @@ export default function Root({children}: {children: React.ReactNode}) {
   // Only load chatbot in browser (not during SSR)
   const [isClient, setIsClient] = React.useState(false);
   const [apiUrl, setApiUrl] = React.useState<string>('http://localhost:8000');
+  const [chatbotLoaded, setChatbotLoaded] = React.useState(false);
 
   React.useEffect(() => {
     setIsClient(true);
@@ -53,13 +55,33 @@ export default function Root({children}: {children: React.ReactNode}) {
         // Development - use localhost
         setApiUrl('http://localhost:8000');
       }
+
+      // Lazy load chatbot component with error handling
+      if (!Chatbot) {
+        try {
+          import('@site/src/components/Chatbot')
+            .then((module) => {
+              Chatbot = module.default;
+              setChatbotLoaded(true);
+            })
+            .catch((error) => {
+              console.error('Failed to load chatbot:', error);
+              // Don't crash - just don't show chatbot
+            });
+        } catch (error) {
+          console.error('Error importing chatbot:', error);
+          // Don't crash - just don't show chatbot
+        }
+      } else {
+        setChatbotLoaded(true);
+      }
     }
   }, []);
 
   return (
     <>
       {children}
-      {isClient && (
+      {isClient && chatbotLoaded && Chatbot && (
         <ChatbotErrorBoundary>
           <Chatbot apiUrl={apiUrl} />
         </ChatbotErrorBoundary>
