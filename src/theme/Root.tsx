@@ -44,7 +44,7 @@ export default function Root({children}: {children: React.ReactNode}) {
       // ⚠️ UPDATE THIS with your deployed backend URL after deploying to Railway/Render
       // Example: 'https://your-app-name.railway.app'
       // Or set it via environment variable
-      return process.env.REACT_APP_API_URL || 'https://your-backend-url.railway.app';
+      return process.env.REACT_APP_API_URL || 'https://physical-ai-humanoid-robotics-production-a9b3.up.railway.app';
     }
     
     // Development - use localhost
