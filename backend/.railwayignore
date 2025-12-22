@@ -1,0 +1,13 @@
+# Ignore frontend files
+../package.json
+../package-lock.json
+../node_modules
+../src
+../static
+../docs
+../.github
+../docusaurus.config.ts
+../sidebars.ts
+../tsconfig.json
+../babel.config.js
+

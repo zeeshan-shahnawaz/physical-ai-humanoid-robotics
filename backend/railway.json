@@ -1,5 +1,6 @@
 {
   "$schema": "https://railway.app/railway.schema.json",
+  "$comment": "This is a Python FastAPI backend - NOT Node.js",
   "build": {
     "builder": "NIXPACKS",
     "nixpacksConfigPath": "nixpacks.toml"
