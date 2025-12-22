@@ -22,6 +22,7 @@ class ChatbotErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       // Don't render chatbot if it crashes - page will still work
+      console.warn('Chatbot crashed, but page will continue to work');
       return null;
     }
     return this.props.children;
@@ -31,33 +32,28 @@ class ChatbotErrorBoundary extends React.Component<
 // This is the root component that wraps all pages
 // It's used by Docusaurus to inject global components
 export default function Root({children}: {children: React.ReactNode}) {
-  // Get API URL - automatically detect production vs development
-  const getApiUrl = () => {
-    if (typeof window === 'undefined') {
-      return 'http://localhost:8000'; // SSR fallback
-    }
-    
-    // Check if we're on GitHub Pages (production)
-    const isProduction = window.location.hostname.includes('github.io');
-    
-    if (isProduction) {
-      // ⚠️ UPDATE THIS with your deployed backend URL after deploying to Railway/Render
-      // Example: 'https://your-app-name.railway.app'
-      // Or set it via environment variable
-      return process.env.REACT_APP_API_URL || 'https://physical-ai-humanoid-robotics-production-a9b3.up.railway.app';
-    }
-    
-    // Development - use localhost
-    return 'http://localhost:8000';
-  };
-  
-  const apiUrl = getApiUrl();
-
   // Only load chatbot in browser (not during SSR)
   const [isClient, setIsClient] = React.useState(false);
+  const [apiUrl, setApiUrl] = React.useState<string>('http://localhost:8000');
 
   React.useEffect(() => {
     setIsClient(true);
+    
+    // Get API URL - automatically detect production vs development
+    if (typeof window !== 'undefined') {
+      const isProduction = window.location.hostname.includes('github.io');
+      
+      if (isProduction) {
+        // ⚠️ UPDATE THIS with your deployed backend URL after deploying to Railway/Render
+        // Example: 'https://your-app-name.railway.app'
+        // Or set it via environment variable
+        const backendUrl = process.env.REACT_APP_API_URL || 'https://physical-ai-humanoid-robotics-production-a9b3.up.railway.app';
+        setApiUrl(backendUrl);
+      } else {
+        // Development - use localhost
+        setApiUrl('http://localhost:8000');
+      }
+    }
   }, []);
 
   return (

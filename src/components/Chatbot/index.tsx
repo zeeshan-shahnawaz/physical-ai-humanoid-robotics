@@ -42,13 +42,20 @@ export default function Chatbot({ apiUrl = 'http://localhost:8000' }: ChatbotPro
     };
   }, []);
 
-  // Create session on mount
+  // Create session on mount - only if apiUrl is valid
   useEffect(() => {
+    if (!apiUrl || apiUrl.includes('localhost')) {
+      // Don't try to create session if backend isn't available
+      console.log('Skipping session creation - backend not available');
+      return;
+    }
+    
     createSession().catch((error) => {
       console.error('Failed to create session:', error);
       // Don't crash if session creation fails - chatbot will still work
+      setError('Backend not available. Chatbot may not work properly.');
     });
-  }, []);
+  }, [apiUrl]);
 
   // Scroll to bottom when messages change
   useEffect(() => {
@@ -56,22 +63,38 @@ export default function Chatbot({ apiUrl = 'http://localhost:8000' }: ChatbotPro
   }, [messages]);
 
   const createSession = async () => {
+    if (!apiUrl || apiUrl.includes('localhost')) {
+      // Don't try to create session if backend isn't available
+      setSessionId(`temp-${Date.now()}`);
+      return;
+    }
+    
     try {
+      // Add timeout for fetch
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 5000); // 5 second timeout
+      
       const response = await fetch(`${apiUrl}/api/chat/session`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
       });
+      
+      clearTimeout(timeoutId);
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
       const data = await response.json();
       setSessionId(data.session_id);
       setError(null);
-    } catch (error) {
+    } catch (error: any) {
       console.error('Failed to create session:', error);
-      setError('Backend not available. Make sure backend is running on http://localhost:8000');
-      // Set a temporary session ID so chatbot can still work
+      // Don't show error to user - just use temp session
       setSessionId(`temp-${Date.now()}`);
+      // Only set error if it's not a timeout or network error
+      if (error.name !== 'AbortError' && error.name !== 'TypeError') {
+        setError('Backend not available. Chatbot may have limited functionality.');
+      }
     }
   };
 
