@@ -15,14 +15,14 @@ const config: Config = {
   },
 
   // Set the production url of your site here
-  url: 'https://panaversity.github.io',
+  url: 'https://zeeshan-shahnawaz.github.io',
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: '/physical-ai-humanoid-robotics/',
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'panaversity', // Usually your GitHub org/user name.
+  organizationName: 'zeeshan-shahnawaz', // Usually your GitHub org/user name.
   projectName: 'physical-ai-humanoid-robotics', // Usually your repo name.
 
   onBrokenLinks: 'throw',
@@ -44,7 +44,7 @@ const config: Config = {
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl:
-            'https://github.com/panaversity/physical-ai-humanoid-robotics/tree/main/',
+            'https://github.com/zeeshan-shahnawaz/physical-ai-humanoid-robotics/tree/main/',
           routeBasePath: '/', // Serve the docs at the site's root
         },
         blog: false, // Disable blog for textbook
@@ -75,7 +75,7 @@ const config: Config = {
           label: 'Textbook',
         },
         {
-          href: 'https://github.com/panaversity/physical-ai-humanoid-robotics',
+          href: 'https://github.com/zeeshan-shahnawaz/physical-ai-humanoid-robotics',
           label: 'GitHub',
           position: 'right',
         },
@@ -115,7 +115,7 @@ const config: Config = {
             },
             {
               label: 'GitHub',
-              href: 'https://github.com/panaversity/physical-ai-humanoid-robotics',
+              href: 'https://github.com/zeeshan-shahnawaz/physical-ai-humanoid-robotics',
             },
           ],
         },
