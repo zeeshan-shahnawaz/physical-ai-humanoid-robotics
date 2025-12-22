@@ -55,7 +55,10 @@ class Settings(BaseSettings):
     @property
     def cors_origins_list(self) -> List[str]:
         """Parse CORS origins from comma-separated string."""
-        return [origin.strip() for origin in self.CORS_ORIGINS.split(",")]
+        origins = [origin.strip() for origin in self.CORS_ORIGINS.split(",")]
+        # Debug: Print parsed origins
+        print(f"🔍 Parsed CORS origins: {origins}")
+        return origins
     
     class Config:
         env_file = ".env"

@@ -16,12 +16,16 @@ app = FastAPI(
 )
 
 # Configure CORS
+# Debug: Print CORS origins for troubleshooting
+print(f"🔍 CORS Origins configured: {settings.cors_origins_list}")
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins_list,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["*"],
 )
 
 # Include routers
